@@ -10,6 +10,7 @@ internal static class WindowDesktopMover
 {
 	private static readonly Guid ImmersiveShell = new("C2F03A33-21F5-47FA-B4BB-156362A2F239");
 	private static readonly Guid DesktopManagerService = new("C5E0CDCA-7B6E-41B2-9FC4-D93975CC467B");
+	private const uint LocalServerContexts = 0x1 | 0x4;
 
 	internal static bool IsSupportedBuild(int build) => build is 26100 or 26300;
 
@@ -34,35 +35,35 @@ internal static class WindowDesktopMover
 
 		var wrappers = new StrategyBasedComWrappers();
 		var serviceProviderId = typeof(IImmersiveServiceProvider).GUID;
-		Marshal.ThrowExceptionForHR(CoCreateInstance(in ImmersiveShell, IntPtr.Zero, 1, in serviceProviderId, out var shellPointer));
+		CheckResult(CoCreateInstance(in ImmersiveShell, IntPtr.Zero, LocalServerContexts, in serviceProviderId, out var shellPointer), "activate the Windows shell");
 		try
 		{
 			var shell = (IImmersiveServiceProvider)wrappers.GetOrCreateObjectForComInstance(shellPointer, CreateObjectFlags.None);
 			var managerId = typeof(IInternalDesktopManager).GUID;
-			Marshal.ThrowExceptionForHR(shell.QueryService(in DesktopManagerService, in managerId, out var managerPointer));
+			CheckResult(shell.QueryService(in DesktopManagerService, in managerId, out var managerPointer), "find the desktop manager");
 			try
 			{
 				var manager = (IInternalDesktopManager)wrappers.GetOrCreateObjectForComInstance(managerPointer, CreateObjectFlags.None);
 				var collectionId = typeof(IApplicationViewCollection).GUID;
-				Marshal.ThrowExceptionForHR(shell.QueryService(in collectionId, in collectionId, out var collectionPointer));
+				CheckResult(shell.QueryService(in collectionId, in collectionId, out var collectionPointer), "find the window collection");
 				try
 				{
 					var collection = (IApplicationViewCollection)wrappers.GetOrCreateObjectForComInstance(collectionPointer, CreateObjectFlags.None);
-					Marshal.ThrowExceptionForHR(collection.GetViewForHwnd(hwnd, out var view));
+					CheckResult(collection.GetViewForHwnd(hwnd, out var view), "find the selected window");
 					if (view == IntPtr.Zero)
 					{
 						throw new InvalidOperationException("Windows could not find a desktop view for the selected window.");
 					}
 					try
 					{
-						Marshal.ThrowExceptionForHR(manager.GetCurrentDesktop(out var desktop));
+						CheckResult(manager.GetCurrentDesktop(out var desktop), "find the current desktop");
 						if (desktop == IntPtr.Zero)
 						{
 							throw new InvalidOperationException("Windows could not identify the current desktop.");
 						}
 						try
 						{
-							Marshal.ThrowExceptionForHR(manager.MoveViewToDesktop(view, desktop));
+							CheckResult(manager.MoveViewToDesktop(view, desktop), "move the selected window");
 						}
 						finally
 						{
@@ -95,6 +96,14 @@ internal static class WindowDesktopMover
 		}
 
 		return true;
+	}
+
+	private static void CheckResult(int result, string operation)
+	{
+		if (result < 0)
+		{
+			throw new InvalidOperationException($"Could not {operation} (0x{result:X8}).", Marshal.GetExceptionForHR(result));
+		}
 	}
 
 	[DllImport("ole32.dll")]
