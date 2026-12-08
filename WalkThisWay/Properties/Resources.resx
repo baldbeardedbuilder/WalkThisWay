@@ -82,6 +82,12 @@
   <data name="bring_window_failed" xml:space="preserve">
     <value>Could not bring the window here:</value>
   </data>
+  <data name="bring_window_focus_failed" xml:space="preserve">
+    <value>Windows did not allow it to be focused.</value>
+  </data>
+  <data name="desktop_default_name" xml:space="preserve">
+    <value>Desktop {0}</value>
+  </data>
   <data name="close_window" xml:space="preserve">
     <value>Close</value>
   </data>

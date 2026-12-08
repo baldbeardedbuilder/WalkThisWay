@@ -4,6 +4,7 @@
 
 using System.Collections.Immutable;
 using Microsoft.CmdPal.Ext.WalkThisWay.Commands;
+using Microsoft.CmdPal.Ext.WalkThisWay.Helpers;
 using Microsoft.CmdPal.Ext.WalkThisWay.Pages;
 using Microsoft.CommandPalette.Extensions;
 using Microsoft.CommandPalette.Extensions.Toolkit;
@@ -45,6 +46,7 @@ internal static class ResultHelper
 			return [];
 		}
 
+		var desktopNames = VirtualDesktopNames.GetDesktopNames();
 		lock (_cacheLock)
 		{
 			// Remove entries for windows that no longer exist
@@ -57,6 +59,7 @@ internal static class ResultHelper
 			// Update or create entries for current windows
 			foreach (var (hwnd, window) in windows)
 			{
+				var desktopId = VirtualDesktopHelper.GetWindowDesktopId(hwnd);
 				if (_cache.TryGetValue(hwnd, out var cached))
 				{
 					if (cached.Title != window.Title || cached.ProcessName != window.ProcessName)
@@ -77,6 +80,10 @@ internal static class ResultHelper
 						ListItem = CreateListItem(window),
 					};
 				}
+
+				_cache[hwnd].ListItem.Tags = desktopNames.TryGetValue(desktopId, out var desktopName)
+					? [new Tag(desktopName)]
+					: [];
 			}
 		}
 

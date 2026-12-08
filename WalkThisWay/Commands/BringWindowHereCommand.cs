@@ -24,8 +24,15 @@ internal sealed partial class BringWindowHereCommand(Window window) : InvokableC
 		try
 		{
 			var moved = WindowDesktopMover.BringHere(window.Hwnd, window.ProcessId);
+			WindowEventHook.Instance.NotifySubscribers();
 			var message = moved ? Resources.bring_window_succeeded : Resources.bring_window_already_here;
-			return Toast(WriteLog(message, message));
+			if (!SwitchToWindowCommand.ActivateWindow(window.Hwnd))
+			{
+				message = $"{message} {Resources.bring_window_focus_failed}";
+				return Toast(WriteLog(message, message));
+			}
+
+			return Toast(WriteLog(message, message), dismiss: true);
 		}
 		catch (Exception ex)
 		{
@@ -53,9 +60,9 @@ internal sealed partial class BringWindowHereCommand(Window window) : InvokableC
 		}
 	}
 
-	private static CommandResult Toast(string message) => CommandResult.ShowToast(new ToastArgs
+	private static CommandResult Toast(string message, bool dismiss = false) => CommandResult.ShowToast(new ToastArgs
 	{
 		Message = message,
-		Result = CommandResult.KeepOpen(),
+		Result = dismiss ? CommandResult.Dismiss() : CommandResult.KeepOpen(),
 	});
 }

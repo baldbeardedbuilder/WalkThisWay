@@ -94,6 +94,10 @@ namespace Microsoft.CmdPal.Ext.WalkThisWay
 
 		public static string bring_window_failed => ResourceManager.GetString("bring_window_failed", resourceCulture);
 
+		public static string bring_window_focus_failed => ResourceManager.GetString("bring_window_focus_failed", resourceCulture);
+
+		public static string desktop_default_name => ResourceManager.GetString("desktop_default_name", resourceCulture);
+
 		public static string close_window
 		{
 			get

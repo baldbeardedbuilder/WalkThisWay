@@ -107,7 +107,7 @@ internal sealed partial class WindowEventHook : IDisposable
 		}
 	}
 
-	private void NotifySubscribers()
+	internal void NotifySubscribers()
 	{
 		Action[] snapshot;
 		lock (_subscriberLock)
