@@ -167,6 +167,11 @@ internal static class ResultHelper
 			Icon = window.GetIconInfo(),
 			MoreCommands =
 			[
+				new CommandContextItem(new BringWindowHereCommand(window))
+				{
+					Title = Resources.bring_window_here,
+					Icon = Icons.BringHereIcon,
+				},
 				new CommandContextItem(new CloseWindowCommand(window))
 				{
 					Title = Resources.close_window,

@@ -70,6 +70,18 @@
   <data name="switch_to_window" xml:space="preserve">
     <value>Switch to</value>
   </data>
+  <data name="bring_window_here" xml:space="preserve">
+    <value>Bring to current desktop</value>
+  </data>
+  <data name="bring_window_already_here" xml:space="preserve">
+    <value>The window is already on this desktop.</value>
+  </data>
+  <data name="bring_window_succeeded" xml:space="preserve">
+    <value>Window brought to the current desktop.</value>
+  </data>
+  <data name="bring_window_failed" xml:space="preserve">
+    <value>Could not bring the window here:</value>
+  </data>
   <data name="close_window" xml:space="preserve">
     <value>Close</value>
   </data>

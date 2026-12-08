@@ -86,6 +86,14 @@ namespace Microsoft.CmdPal.Ext.WalkThisWay
 			}
 		}
 
+		public static string bring_window_here => ResourceManager.GetString("bring_window_here", resourceCulture);
+
+		public static string bring_window_already_here => ResourceManager.GetString("bring_window_already_here", resourceCulture);
+
+		public static string bring_window_succeeded => ResourceManager.GetString("bring_window_succeeded", resourceCulture);
+
+		public static string bring_window_failed => ResourceManager.GetString("bring_window_failed", resourceCulture);
+
 		public static string close_window
 		{
 			get

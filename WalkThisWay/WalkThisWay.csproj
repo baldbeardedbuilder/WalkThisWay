@@ -27,6 +27,9 @@
 		<AssemblyTitle>Walk This Way for Command Palette</AssemblyTitle>
 	</PropertyGroup>
 	<ItemGroup>
+		<Content Include="..\THIRD-PARTY-NOTICES.txt" Link="THIRD-PARTY-NOTICES.txt">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
 		<Content Include="Assets\LargeTile.scale-100.png" />
 		<Content Include="Assets\LargeTile.scale-125.png" />
 		<Content Include="Assets\LargeTile.scale-150.png" />

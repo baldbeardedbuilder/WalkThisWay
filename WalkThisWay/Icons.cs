@@ -12,6 +12,7 @@ internal static class Icons
 {
 	internal static IconInfo WalkThisWayIcon { get; } = LoadExtensionIcon();
 	internal static IconInfo SwitchIcon { get; } = new("\uE8A7"); // Switch icon
+	internal static IconInfo BringHereIcon { get; } = new("\uE724");
 	internal static IconInfo CloseIcon { get; } = new("\uE711"); // Close icon
 	internal static IconInfo EndTaskIcon { get; } = new("\uE7E8"); // Cancel/stop icon
 	internal static IconInfo GenericAppIcon { get; } = new("\uE737"); // Fallback window icon

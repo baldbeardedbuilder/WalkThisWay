@@ -17,6 +17,7 @@ A [PowerToys Command Palette](https://learn.microsoft.com/windows/powertoys/comm
 ![alt text](https://github.com/user-attachments/assets/6d609422-deaa-47a7-a9f6-6c98f202fbbb)
 
 - **Switch Windows**: Instantly switch to any open window
+- **Bring to Current Desktop**: Move a selected window here without switching desktops. This experimental action is limited to Windows 11 builds 26100 and 26300; other builds report that they are unsupported.
 - **Close Windows**: Close windows directly from the palette
 - **End Task**: Terminate unresponsive processes
 
