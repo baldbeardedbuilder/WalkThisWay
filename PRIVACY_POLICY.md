@@ -36,6 +36,11 @@ desktop, are saved in a local `settings.json` file in the extension's
 Command Palette settings directory. These settings are not uploaded by the
 extension.
 
+The bring-to-desktop action also writes outcomes and error details to
+`desktop-move.log` in the package's LocalState directory. It does not
+intentionally record window titles. Error details may contain system
+information, so review the file before sharing it.
+
 ## Third-Party Services
 
 Walk This Way does not call external APIs or require an online account to

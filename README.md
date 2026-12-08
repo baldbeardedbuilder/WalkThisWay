@@ -18,10 +18,15 @@ A [PowerToys Command Palette](https://learn.microsoft.com/windows/powertoys/comm
 
 - **Switch Windows**: Instantly switch to any open window
 - **Bring to Current Desktop**: Move a selected window here without switching desktops. This experimental action is limited to Windows 11 builds 26100 and 26300; other builds report that they are unsupported.
+
 - **Close Windows**: Close windows directly from the palette
 - **End Task**: Terminate unresponsive processes
 
 ![alt text](https://github.com/user-attachments/assets/440c473f-7e2a-4f99-a123-b0d7808fd490)
+
+The bring-to-desktop action logs its outcomes and errors to `desktop-move.log`
+in the extension package's LocalState directory. The log does not intentionally
+record window titles; check it for personal information before sharing.
 
 ## Contributing
 
