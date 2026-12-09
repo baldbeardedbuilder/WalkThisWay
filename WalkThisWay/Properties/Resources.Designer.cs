@@ -98,6 +98,19 @@ namespace Microsoft.CmdPal.Ext.WalkThisWay
 
 		public static string desktop_default_name => ResourceManager.GetString("desktop_default_name", resourceCulture);
 
+		public static string desktop_settings_section => ResourceManager.GetString("desktop_settings_section", resourceCulture);
+		public static string desktop_settings_enable => ResourceManager.GetString("desktop_settings_enable", resourceCulture);
+		public static string desktop_settings_show_badges => ResourceManager.GetString("desktop_settings_show_badges", resourceCulture);
+		public static string desktop_settings_badge_style => ResourceManager.GetString("desktop_settings_badge_style", resourceCulture);
+		public static string desktop_settings_badge_name => ResourceManager.GetString("desktop_settings_badge_name", resourceCulture);
+		public static string desktop_settings_badge_icon => ResourceManager.GetString("desktop_settings_badge_icon", resourceCulture);
+		public static string desktop_settings_default_action => ResourceManager.GetString("desktop_settings_default_action", resourceCulture);
+		public static string desktop_settings_focus => ResourceManager.GetString("desktop_settings_focus", resourceCulture);
+		public static string desktop_settings_bring => ResourceManager.GetString("desktop_settings_bring", resourceCulture);
+		public static string desktop_settings_shortcut => ResourceManager.GetString("desktop_settings_shortcut", resourceCulture);
+		public static string desktop_settings_save_dock => ResourceManager.GetString("desktop_settings_save_dock", resourceCulture);
+		public static string desktop_settings_save => ResourceManager.GetString("desktop_settings_save", resourceCulture);
+
 		public static string close_window
 		{
 			get

@@ -8,6 +8,7 @@ using Microsoft.CmdPal.Ext.WalkThisWay.Helpers;
 using Microsoft.CmdPal.Ext.WalkThisWay.Pages;
 using Microsoft.CommandPalette.Extensions;
 using Microsoft.CommandPalette.Extensions.Toolkit;
+using Windows.System;
 
 namespace Microsoft.CmdPal.Ext.WalkThisWay.Components;
 
@@ -46,7 +47,11 @@ internal static class ResultHelper
 			return [];
 		}
 
-		var desktopNames = VirtualDesktopNames.GetDesktopNames();
+		var settings = SettingsManager.Instance;
+		var desktopNames = settings.ShowDesktopBadges ? VirtualDesktopNames.GetDesktopNames() : null;
+		var wallpapers = settings.ShowWallpaperBadges && desktopNames is not null
+			? WindowDesktopMover.GetWallpaperPaths(desktopNames.Keys)
+			: null;
 		lock (_cacheLock)
 		{
 			// Remove entries for windows that no longer exist
@@ -59,7 +64,14 @@ internal static class ResultHelper
 			// Update or create entries for current windows
 			foreach (var (hwnd, window) in windows)
 			{
-				var desktopId = VirtualDesktopHelper.GetWindowDesktopId(hwnd);
+				if (_cache.TryGetValue(hwnd, out var existing) &&
+					(existing.ProcessId != window.ProcessId ||
+					 existing.DesktopActionsEnabled != settings.EnableMultipleDesktops ||
+					 existing.BringByDefault != settings.BringByDefault))
+				{
+					_cache.Remove(hwnd);
+				}
+
 				if (_cache.TryGetValue(hwnd, out var cached))
 				{
 					if (cached.Title != window.Title || cached.ProcessName != window.ProcessName)
@@ -77,13 +89,24 @@ internal static class ResultHelper
 					{
 						Title = window.Title,
 						ProcessName = window.ProcessName,
-						ListItem = CreateListItem(window),
+						ProcessId = window.ProcessId,
+						DesktopActionsEnabled = settings.EnableMultipleDesktops,
+						BringByDefault = settings.BringByDefault,
+						ListItem = CreateListItem(window, settings.EnableMultipleDesktops, settings.BringByDefault),
 					};
 				}
 
-				_cache[hwnd].ListItem.Tags = desktopNames.TryGetValue(desktopId, out var desktopName)
-					? [new Tag(desktopName)]
-					: [];
+				var desktopId = desktopNames is not null ? VirtualDesktopHelper.GetWindowDesktopId(hwnd) : Guid.Empty;
+				if (desktopNames is not null && desktopNames.TryGetValue(desktopId, out var desktopName))
+				{
+					_cache[hwnd].ListItem.Tags = wallpapers is not null && wallpapers.TryGetValue(desktopId, out var path)
+						? [new Tag { Icon = new IconInfo(path), ToolTip = desktopName }]
+						: [new Tag(desktopName)];
+				}
+				else
+				{
+					_cache[hwnd].ListItem.Tags = [];
+				}
 			}
 		}
 
@@ -163,33 +186,40 @@ internal static class ResultHelper
 		return queryIndex == query.Length ? matches : 0;
 	}
 
-	private static WindowWalkerListItem CreateListItem(Window window)
+	internal static WindowWalkerListItem CreateListItem(Window window, bool desktopActionsEnabled, bool bringByDefault)
 	{
 		var switchCommand = new SwitchToWindowCommand(window);
+		var bringCommand = new BringWindowHereCommand(window);
+		ICommand primary = desktopActionsEnabled && bringByDefault ? bringCommand : switchCommand;
+		var contextItems = new List<IContextItem>();
+		if (desktopActionsEnabled)
+		{
+			ICommand secondary = bringByDefault ? switchCommand : bringCommand;
+			contextItems.Add(new CommandContextItem(secondary)
+			{
+				Title = bringByDefault ? Resources.switch_to_window : Resources.bring_window_here,
+				Icon = bringByDefault ? Icons.SwitchIcon : Icons.BringHereIcon,
+				RequestedShortcut = KeyChordHelpers.FromModifiers(ctrl: true, vkey: VirtualKey.Enter),
+			});
+		}
 
-		var listItem = new WindowWalkerListItem(switchCommand)
+		contextItems.Add(new CommandContextItem(new CloseWindowCommand(window))
+		{
+			Title = Resources.close_window,
+			Icon = Icons.CloseIcon,
+		});
+		contextItems.Add(new CommandContextItem(new EndTaskCommand(window))
+		{
+			Title = Resources.end_task,
+			Icon = Icons.EndTaskIcon,
+		});
+
+		var listItem = new WindowWalkerListItem(primary)
 		{
 			Title = window.Title,
 			Subtitle = window.ProcessName,
 			Icon = window.GetIconInfo(),
-			MoreCommands =
-			[
-				new CommandContextItem(new BringWindowHereCommand(window))
-				{
-					Title = Resources.bring_window_here,
-					Icon = Icons.BringHereIcon,
-				},
-				new CommandContextItem(new CloseWindowCommand(window))
-				{
-					Title = Resources.close_window,
-					Icon = Icons.CloseIcon,
-				},
-				new CommandContextItem(new EndTaskCommand(window))
-				{
-					Title = Resources.end_task,
-					Icon = Icons.EndTaskIcon,
-				},
-			],
+			MoreCommands = [.. contextItems],
 		};
 
 		return listItem;
@@ -200,6 +230,12 @@ internal static class ResultHelper
 		public required string Title { get; set; }
 
 		public required string ProcessName { get; set; }
+
+		public required uint ProcessId { get; set; }
+
+		public required bool DesktopActionsEnabled { get; set; }
+
+		public required bool BringByDefault { get; set; }
 
 		public required WindowWalkerListItem ListItem { get; set; }
 	}

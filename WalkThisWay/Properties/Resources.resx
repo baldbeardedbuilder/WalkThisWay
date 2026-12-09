@@ -109,4 +109,16 @@
   <data name="setting_dock_current_desktop_only_description" xml:space="preserve">
     <value>When enabled, the dock band only shows windows from the current virtual desktop</value>
   </data>
+  <data name="desktop_settings_section" xml:space="preserve"><value>Multiple virtual desktops</value></data>
+  <data name="desktop_settings_enable" xml:space="preserve"><value>Enable multiple virtual desktops</value></data>
+  <data name="desktop_settings_show_badges" xml:space="preserve"><value>Show desktop badges</value></data>
+  <data name="desktop_settings_badge_style" xml:space="preserve"><value>Desktop badge style</value></data>
+  <data name="desktop_settings_badge_name" xml:space="preserve"><value>Name</value></data>
+  <data name="desktop_settings_badge_icon" xml:space="preserve"><value>Wallpaper icon</value></data>
+  <data name="desktop_settings_default_action" xml:space="preserve"><value>Default action (Enter)</value></data>
+  <data name="desktop_settings_focus" xml:space="preserve"><value>Focus on the window's desktop</value></data>
+  <data name="desktop_settings_bring" xml:space="preserve"><value>Bring the window to the current desktop</value></data>
+  <data name="desktop_settings_shortcut" xml:space="preserve"><value>Ctrl+Enter performs the other action.</value></data>
+  <data name="desktop_settings_save_dock" xml:space="preserve"><value>Save dock setting</value></data>
+  <data name="desktop_settings_save" xml:space="preserve"><value>Save virtual desktop settings</value></data>
 </root>

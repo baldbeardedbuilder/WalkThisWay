@@ -21,7 +21,7 @@ public sealed partial class WalkThisWayCommandsProvider : CommandProvider
 		Id = "com.baldbeardedbuilder.cmdpal.walkthisway";
 		DisplayName = Resources.plugin_name;
 		Icon = Icons.WalkThisWayIcon;
-		Settings = SettingsManager.Instance.Settings;
+		Settings = SettingsManager.Instance.CommandSettings;
 
 		_topLevelPage = new WindowWalkerListPage(
 			"com.baldbeardedbuilder.cmdpal.walkthisway.windows",

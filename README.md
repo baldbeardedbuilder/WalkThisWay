@@ -8,7 +8,7 @@ A [PowerToys Command Palette](https://learn.microsoft.com/windows/powertoys/comm
 
 ## Features
 
-- **Window Search**: Search across all open windows by title or process name with fuzzy matching; results show the window's virtual desktop name when available
+- **Window Search**: Search across all open windows by title or process name with fuzzy matching
 
 ![alt text](https://github.com/user-attachments/assets/a8c8d92c-1d58-4c1b-a498-9bf323c425bd)
 
@@ -17,7 +17,7 @@ A [PowerToys Command Palette](https://learn.microsoft.com/windows/powertoys/comm
 ![alt text](https://github.com/user-attachments/assets/6d609422-deaa-47a7-a9f6-6c98f202fbbb)
 
 - **Switch Windows**: Instantly switch to any open window
-- **Bring to Current Desktop**: Move a selected window here and focus it without switching desktops. This experimental action is limited to Windows 11 builds 26100 and 26300; other builds report that they are unsupported.
+- **Multiple virtual desktops**: Opt in under extension settings to bring a selected window here, choose the default action, and optionally show a desktop name or wallpaper icon badge. Enter performs the default action; Ctrl+Enter performs the other. The move and wallpaper actions are experimental and limited to Windows 11 builds 26100 and 26300; other builds report that moving is unsupported and use name badges.
 
 - **Close Windows**: Close windows directly from the palette
 - **End Task**: Terminate unresponsive processes
@@ -27,6 +27,7 @@ A [PowerToys Command Palette](https://learn.microsoft.com/windows/powertoys/comm
 The bring-to-desktop action logs its outcomes and errors to `desktop-move.log`
 in the extension package's LocalState directory. The log does not intentionally
 record window titles; check it for personal information before sharing.
+If a wallpaper is unavailable, its badge falls back to the desktop name.
 
 ## Contributing
 

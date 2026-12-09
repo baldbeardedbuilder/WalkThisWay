@@ -3,6 +3,7 @@
 
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.Marshalling;
+using Microsoft.CommandPalette.Extensions.Toolkit;
 
 namespace Microsoft.CmdPal.Ext.WalkThisWay.Helpers;
 
@@ -106,8 +107,81 @@ internal static class WindowDesktopMover
 		}
 	}
 
+	internal static Dictionary<Guid, string> GetWallpaperPaths(IEnumerable<Guid> desktopIds)
+	{
+		var paths = new Dictionary<Guid, string>();
+		if (!OperatingSystem.IsWindows() || !IsSupportedBuild(Environment.OSVersion.Version.Build))
+		{
+			ExtensionHost.LogMessage(new LogMessage { Message = "Desktop wallpaper badges are unsupported on this Windows build." });
+			return paths;
+		}
+
+		try
+		{
+			var wrappers = new StrategyBasedComWrappers();
+			var serviceProviderId = typeof(IImmersiveServiceProvider).GUID;
+			CheckResult(CoCreateInstance(in ImmersiveShell, IntPtr.Zero, LocalServerContexts, in serviceProviderId, out var shellPointer), "activate the Windows shell");
+			try
+			{
+				var shell = (IImmersiveServiceProvider)wrappers.GetOrCreateObjectForComInstance(shellPointer, CreateObjectFlags.None);
+				var managerId = typeof(IInternalDesktopManager).GUID;
+				CheckResult(shell.QueryService(in DesktopManagerService, in managerId, out var managerPointer), "find the desktop manager");
+				try
+				{
+					var manager = (IInternalDesktopManager)wrappers.GetOrCreateObjectForComInstance(managerPointer, CreateObjectFlags.None);
+					foreach (var desktopId in desktopIds)
+					{
+						CheckResult(manager.FindDesktop(in desktopId, out var desktopPointer), "find the desktop");
+						try
+						{
+							var desktop = (IWallpaperDesktop)wrappers.GetOrCreateObjectForComInstance(desktopPointer, CreateObjectFlags.None);
+							CheckResult(desktop.GetWallpaperPath(out var hstring), "read the desktop wallpaper");
+							try
+							{
+								var buffer = WindowsGetStringRawBuffer(hstring, out var length);
+								var path = Marshal.PtrToStringUni(buffer, checked((int)length));
+								if (!string.IsNullOrEmpty(path) && System.IO.File.Exists(path))
+								{
+									paths[desktopId] = path;
+								}
+							}
+							finally
+							{
+								if (hstring != IntPtr.Zero) CheckResult(WindowsDeleteString(hstring), "release the wallpaper path");
+							}
+						}
+						finally
+						{
+							if (desktopPointer != IntPtr.Zero) Marshal.Release(desktopPointer);
+						}
+					}
+				}
+				finally
+				{
+					Marshal.Release(managerPointer);
+				}
+			}
+			finally
+			{
+				Marshal.Release(shellPointer);
+			}
+		}
+		catch (Exception ex)
+		{
+			ExtensionHost.LogMessage(new LogMessage { Message = $"Could not read desktop wallpaper paths: {ex}" });
+		}
+
+		return paths;
+	}
+
 	[DllImport("ole32.dll")]
 	private static extern int CoCreateInstance(in Guid clsid, IntPtr outer, uint context, in Guid iid, out IntPtr instance);
+
+	[DllImport("combase.dll")]
+	private static extern IntPtr WindowsGetStringRawBuffer(IntPtr hstring, out uint length);
+
+	[DllImport("combase.dll")]
+	private static extern int WindowsDeleteString(IntPtr hstring);
 }
 
 [GeneratedComInterface]
@@ -144,4 +218,34 @@ internal partial interface IInternalDesktopManager
 	int CanViewMoveDesktops(IntPtr view, out int canMove);
 	[PreserveSig]
 	int GetCurrentDesktop(out IntPtr desktop);
+	[PreserveSig]
+	int GetDesktops(out IntPtr desktops);
+	[PreserveSig]
+	int GetAdjacentDesktop(IntPtr desktop, int direction, out IntPtr adjacent);
+	[PreserveSig]
+	int SwitchDesktop(IntPtr desktop);
+	[PreserveSig]
+	int SwitchDesktopAndMoveForegroundView(IntPtr desktop);
+	[PreserveSig]
+	int CreateDesktop(out IntPtr desktop);
+	[PreserveSig]
+	int MoveDesktop(IntPtr desktop, int index);
+	[PreserveSig]
+	int RemoveDesktop(IntPtr desktop, IntPtr fallback);
+	[PreserveSig]
+	int FindDesktop(in Guid desktopId, out IntPtr desktop);
+}
+
+[GeneratedComInterface]
+[Guid("3F07F4BE-B107-441A-AF0F-39D82529072C")]
+internal partial interface IWallpaperDesktop
+{
+	[PreserveSig]
+	int IsViewVisible(IntPtr view, out int visible);
+	[PreserveSig]
+	int GetId(out Guid id);
+	[PreserveSig]
+	int GetName(out IntPtr name);
+	[PreserveSig]
+	int GetWallpaperPath(out IntPtr path);
 }
