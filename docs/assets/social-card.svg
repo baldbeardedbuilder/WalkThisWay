@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>Walk This Way: Find the window you need</title>
+  <defs>
+    <radialGradient id="glow" cx="84%" cy="22%" r="77%">
+      <stop stop-color="#244c69"/>
+      <stop offset="1" stop-color="#0b121c"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 36V0H36" fill="none" stroke="#a5d8ff" stroke-opacity=".15"/>
+    </pattern>
+  </defs>
+  <path fill="url(#glow)" d="M0 0h1200v630H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v630H0z"/>
+  <rect x="30" y="30" width="1140" height="570" rx="20" fill="none" stroke="#7094b3" stroke-opacity=".5"/>
+  <path d="M64 130h1072M64 516h1072" stroke="#7094b3" stroke-opacity=".5"/>
+  <g transform="translate(70 65)">
+    <rect width="44" height="44" rx="11" fill="#193e5b"/>
+    <rect x="16" y="17" width="20" height="18" rx="3" fill="#4f86ad"/>
+    <rect x="12" y="13" width="20" height="18" rx="3" fill="#86b8da"/>
+    <rect x="8" y="9" width="20" height="18" rx="3" fill="#e8f5ff"/>
+    <path d="M8 15h20" stroke="#5c9bca" stroke-width="2"/>
+  </g>
+  <g fill="#eef5fc" font-family="Segoe UI, Arial, sans-serif">
+    <text x="128" y="96" font-size="27" font-weight="700">Walk This Way</text>
+    <text x="67" y="294" font-size="80" font-weight="800" letter-spacing="-3">Find the window</text>
+    <text x="67" y="389" font-size="96" font-weight="800" letter-spacing="-4" fill="#e1fa97">you need.</text>
+    <text x="73" y="459" font-size="25" fill="#c0d0de">Window switching for PowerToys Command Palette</text>
+  </g>
+  <g fill="#a5d8ff" font-family="Consolas, monospace" font-size="16" font-weight="700" letter-spacing="2">
+    <text x="1128" y="94" text-anchor="end">EXTENSION / 01</text>
+    <text x="73" y="568">WINDOWS / X64 + ARM64</text>
+    <text x="1128" y="568" text-anchor="end">BALD BEARDED BUILDER</text>
+  </g>
+  <g stroke-width="2">
+    <rect x="786" y="176" width="337" height="268" rx="17" fill="#365974" stroke="#86b8da"/>
+    <path d="M786 216h337" stroke="#86b8da"/>
+    <rect x="758" y="194" width="337" height="268" rx="17" fill="#234058" stroke="#86b8da"/>
+    <path d="M758 234h337" stroke="#86b8da"/>
+    <rect x="729" y="214" width="337" height="268" rx="17" fill="#111c2a" stroke="#6289ab"/>
+    <path d="M729 259h337" stroke="#6289ab"/>
+    <circle cx="751" cy="237" r="4" fill="#e1fa97"/>
+    <circle cx="767" cy="237" r="4" fill="#a5d8ff"/>
+    <circle cx="783" cy="237" r="4" fill="#557a9b"/>
+    <rect x="749" y="276" width="296" height="48" rx="7" fill="#0b121c" stroke="#557a9b"/>
+    <circle cx="771" cy="298" r="6" fill="none" stroke="#a5d8ff"/>
+    <path d="m775 302 5 5" stroke="#a5d8ff"/>
+    <text x="791" y="307" fill="#a5d8ff" font-family="Consolas, monospace" font-size="19">code</text>
+    <path d="M839 289v22" stroke="#e1fa97"/>
+    <rect x="749" y="338" width="296" height="58" rx="7" fill="#20374b" stroke="#86b8da"/>
+    <path d="m776 357-9 10 9 10m11-20 9 10-9 10" fill="none" stroke="#a5d8ff" stroke-linecap="round"/>
+    <path d="M1012 356v15h-23m7-7-7 7 7 7" fill="none" stroke="#e1fa97" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M812 361h125m-125 12h83m-98 51h106m-106 18h142" stroke="#86a4c0" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
