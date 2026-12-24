@@ -64,7 +64,8 @@ Custom domain** and point its DNS CNAME to `baldbeardedbuilder.github.io`.
 If the site address changes, update `docs\CNAME` and the canonical and Open
 Graph URLs in `docs\index.html` together. The Open Graph image is
 `docs\assets\social-card.png`, rendered at 1200 by 630 from
-`docs\assets\social-card.svg`.
+`docs\assets\social-card.svg`. Open the SVG directly in the local preview
+when rendering it so the screenshots it references can load.
 
 ## Project Structure
 
