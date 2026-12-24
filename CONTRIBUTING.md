@@ -49,6 +49,23 @@ For changes to window handling, check search, dock updates, and virtual desktop
 filtering. Use disposable windows when checking Close Window or End Task.
 Ending a process can lose unsaved work.
 
+## Documentation site
+
+The site lives in `docs` and doesn't need a build. Serve that folder locally
+with any static file server. If you have Python, run
+`python -m http.server 8000 --bind 127.0.0.1 --directory docs` from the repository
+root and open `http://127.0.0.1:8000/`.
+
+To publish, set **Settings > Pages > Build and deployment** to **Deploy from a
+branch**, then select **main** and **/docs**. The custom domain in `docs\CNAME`
+is `walkthisway.baldbeardedbuilder.com`. Use that host under **Settings > Pages >
+Custom domain** and point its DNS CNAME to `baldbeardedbuilder.github.io`.
+
+If the site address changes, update `docs\CNAME` and the canonical and Open
+Graph URLs in `docs\index.html` together. The Open Graph image is
+`docs\assets\social-card.png`, rendered at 1200 by 630 from
+`docs\assets\social-card.svg`.
+
 ## Project Structure
 
 | Path | Purpose |
