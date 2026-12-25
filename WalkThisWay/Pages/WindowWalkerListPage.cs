@@ -23,6 +23,7 @@ internal sealed partial class WindowWalkerListPage : DynamicListPage, IDisposabl
 
 		WindowEventHook.Instance.Subscribe(OnWindowsChanged);
 		WindowEventHook.Instance.SubscribeTitleChanged(OnTitlesChanged);
+		SettingsManager.Instance.Changed += OnWindowsChanged;
 
 		if (_filterByDesktop)
 		{
@@ -71,6 +72,7 @@ internal sealed partial class WindowWalkerListPage : DynamicListPage, IDisposabl
 	{
 		WindowEventHook.Instance.Unsubscribe(OnWindowsChanged);
 		WindowEventHook.Instance.UnsubscribeTitleChanged(OnTitlesChanged);
+		SettingsManager.Instance.Changed -= OnWindowsChanged;
 
 		if (_filterByDesktop)
 		{

@@ -26,13 +26,13 @@ internal sealed partial class SwitchToWindowCommand : InvokableCommand
 		return CommandResult.Dismiss();
 	}
 
-	private static void ActivateWindow(IntPtr hwnd)
+	internal static bool ActivateWindow(IntPtr hwnd)
 	{
 		if (NativeMethods.IsIconic(hwnd))
 		{
 			NativeMethods.ShowWindow(hwnd, NativeMethods.SW_RESTORE);
 		}
 
-		NativeMethods.SetForegroundWindow(hwnd);
+		return NativeMethods.SetForegroundWindow(hwnd);
 	}
 }

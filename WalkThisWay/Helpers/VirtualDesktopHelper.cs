@@ -53,6 +53,13 @@ internal static class VirtualDesktopHelper
 		}
 	}
 
+	internal static bool IsWindowOnCurrentDesktopOrThrow(IntPtr hwnd)
+	{
+		var manager = _manager.Value ?? throw new InvalidOperationException("The Windows virtual desktop manager is unavailable.");
+		Marshal.ThrowExceptionForHR(manager.IsWindowOnCurrentVirtualDesktop(hwnd, out var onCurrentDesktop));
+		return onCurrentDesktop != 0;
+	}
+
 	internal static Guid GetWindowDesktopId(IntPtr hwnd)
 	{
 		var manager = _manager.Value;
